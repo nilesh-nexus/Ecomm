@@ -1,0 +1,102 @@
+-- Make sure the uuid extension is enabled
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+-- ====================================
+-- Products for Necklaces
+-- ====================================
+INSERT INTO products (id, name, description, price, image_url, category_id, created_at)
+SELECT uuid_generate_v4(), t.name, t.description, t.price, '/images/products/' || t.slug || '.jpg', c.id, CURRENT_TIMESTAMP
+FROM (
+  VALUES 
+    ('Floral Gold Necklace', '22K gold necklace with floral design', 12999.00, 'floral-gold-necklace'),
+    ('Pearl Drop Necklace', 'Elegant pearl drops with silver chain', 5999.00, 'pearl-drop-necklace'),
+    ('Diamond Pendant Necklace', 'White gold with solitaire diamond pendant', 19999.00, 'diamond-pendant-necklace'),
+    ('Temple Design Necklace', 'South Indian temple design with antique finish', 14999.00, 'temple-design-necklace'),
+    ('Rose Gold Chain', 'Simple rose gold chain for daily wear', 3999.00, 'rose-gold-chain'),
+    ('Infinity Heart Necklace', 'Sterling silver infinity heart charm', 2499.00, 'infinity-heart-necklace'),
+    ('Layered Beads Necklace', 'Multi-layer beads with oxidized finish', 1899.00, 'layered-beads-necklace'),
+    ('Choker Set Necklace', 'Kundan choker with earrings combo', 10999.00, 'choker-set-necklace'),
+    ('Zircon Pendant Necklace', 'Silver chain with zircon stone pendant', 3299.00, 'zircon-pendant-necklace'),
+    ('Boho Shell Necklace', 'Handmade boho style shell necklace', 899.00, 'boho-shell-necklace')
+) AS t(name, description, price, slug)
+JOIN categories c ON c.name = 'Necklaces';
+
+-- ====================================
+-- Products for Earrings
+-- ====================================
+INSERT INTO products (id, name, description, price, image_url, category_id, created_at)
+SELECT uuid_generate_v4(), t.name, t.description, t.price, '/images/products/' || t.slug || '.jpg', c.id, CURRENT_TIMESTAMP
+FROM (
+  VALUES 
+    ('Stud Earrings', 'Simple gold stud earrings for everyday use', 2499.00, 'stud-earrings'),
+    ('Jhumka Earrings', 'Traditional Indian Jhumka in oxidized silver', 1499.00, 'jhumka-earrings'),
+    ('Diamond Studs', '18K gold studs with solitaire diamonds', 12999.00, 'diamond-studs'),
+    ('Kundan Chandbali', 'Kundan work chandbali earrings for occasions', 3599.00, 'kundan-chandbali'),
+    ('Pearl Danglers', 'Freshwater pearl danglers with gold finish', 1999.00, 'pearl-danglers'),
+    ('Hoop Earrings', 'Classic gold hoops, medium size', 2299.00, 'hoop-earrings'),
+    ('Feather Drop Earrings', 'Trendy feather earrings for boho look', 699.00, 'feather-drop-earrings'),
+    ('Ear Cuffs', 'Modern gold plated ear cuffs', 1299.00, 'ear-cuffs'),
+    ('Silver Tribal Earrings', 'Tribal oxidized earrings for fusion wear', 899.00, 'silver-tribal-earrings'),
+    ('Floral Studs', 'Enamel floral studs with gold touch', 499.00, 'floral-studs')
+) AS t(name, description, price, slug)
+JOIN categories c ON c.name = 'Earrings';
+
+-- ====================================
+-- Products for Rings
+-- ====================================
+INSERT INTO products (id, name, description, price, image_url, category_id, created_at)
+SELECT uuid_generate_v4(), t.name, t.description, t.price, '/images/products/' || t.slug || '.jpg', c.id, CURRENT_TIMESTAMP
+FROM (
+  VALUES 
+    ('Solitaire Ring', 'Classic solitaire diamond ring in white gold', 25999.00, 'solitaire-ring'),
+    ('Knot Promise Ring', 'Gold promise ring with knot design', 1999.00, 'knot-promise-ring'),
+    ('Rose Gold Band', 'Smooth rose gold wedding band', 2999.00, 'rose-gold-band'),
+    ('Emerald Halo Ring', 'Gold ring with emerald surrounded by diamonds', 7999.00, 'emerald-halo-ring'),
+    ('Adjustable Statement Ring', 'Trendy adjustable ring in antique finish', 1599.00, 'adjustable-statement-ring'),
+    ('Infinity Ring', 'Minimalist silver infinity ring', 899.00, 'infinity-ring'),
+    ('Vintage Pearl Ring', 'Pearl ring with vintage flower frame', 1299.00, 'vintage-pearl-ring'),
+    ('Oxidized Midi Rings', 'Set of 3 oxidized midi rings', 499.00, 'oxidized-midi-rings'),
+    ('Kundan Cocktail Ring', 'Big kundan ring for ethnic wear', 1899.00, 'kundan-cocktail-ring'),
+    ('Silver Heart Ring', 'Silver ring with heart shape stone', 999.00, 'silver-heart-ring')
+) AS t(name, description, price, slug)
+JOIN categories c ON c.name = 'Rings';
+
+-- ====================================
+-- Products for Bracelets
+-- ====================================
+INSERT INTO products (id, name, description, price, image_url, category_id, created_at)
+SELECT uuid_generate_v4(), t.name, t.description, t.price, '/images/products/' || t.slug || '.jpg', c.id, CURRENT_TIMESTAMP
+FROM (
+  VALUES 
+    ('Charm Bracelet', 'Gold plated charm bracelet with pendants', 2999.00, 'charm-bracelet'),
+    ('Cuff Bracelet', 'Solid cuff bracelet in antique silver finish', 1999.00, 'cuff-bracelet'),
+    ('Beaded Bracelet', 'Colorful beaded bracelet for casual wear', 599.00, 'beaded-bracelet'),
+    ('Diamond Tennis Bracelet', 'Elegant tennis bracelet with diamonds', 22999.00, 'diamond-tennis-bracelet'),
+    ('Kada Style Bracelet', 'Traditional kada bangle with design', 1499.00, 'kada-style-bracelet'),
+    ('Link Chain Bracelet', 'Rose gold link chain bracelet', 1099.00, 'link-chain-bracelet'),
+    ('Leather Band Bracelet', 'Brown leather bracelet for men', 799.00, 'leather-band-bracelet'),
+    ('Pearl Bangle Bracelet', 'Pearl bangle with golden beads', 1399.00, 'pearl-bangle-bracelet'),
+    ('Evil Eye Bracelet', 'Blue evil eye charm bracelet', 899.00, 'evil-eye-bracelet'),
+    ('Infinity Knot Bracelet', 'Minimalist knot bracelet in silver', 699.00, 'infinity-knot-bracelet')
+) AS t(name, description, price, slug)
+JOIN categories c ON c.name = 'Bracelets';
+
+-- ====================================
+-- Products for Anklets
+-- ====================================
+INSERT INTO products (id, name, description, price, image_url, category_id, created_at)
+SELECT uuid_generate_v4(), t.name, t.description, t.price, '/images/products/' || t.slug || '.jpg', c.id, CURRENT_TIMESTAMP
+FROM (
+  VALUES 
+    ('Silver Payal', 'Traditional silver anklet with ghungroo', 1799.00, 'silver-payal'),
+    ('Beaded Anklet', 'Colorful bead anklet for boho look', 599.00, 'beaded-anklet'),
+    ('Chain Anklet', 'Minimalist gold chain anklet', 1299.00, 'chain-anklet'),
+    ('Kundan Anklet', 'Ethnic kundan stone anklet', 1599.00, 'kundan-anklet'),
+    ('Shell Anklet', 'Beach-style shell anklet with thread', 499.00, 'shell-anklet'),
+    ('Double Layer Anklet', 'Two-layer silver chain anklet', 899.00, 'double-layer-anklet'),
+    ('Infinity Anklet', 'Infinity symbol charm anklet', 799.00, 'infinity-anklet'),
+    ('Toe Ring Anklet Combo', 'Set of anklet with matching toe ring', 999.00, 'toe-ring-anklet-combo'),
+    ('Oxidized Tribal Anklet', 'Heavy tribal anklet for weddings', 2099.00, 'oxidized-tribal-anklet'),
+    ('Butterfly Anklet', 'Cute butterfly charm anklet', 699.00, 'butterfly-anklet')
+) AS t(name, description, price, slug)
+JOIN categories c ON c.name = 'Anklets';
